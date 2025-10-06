@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meghashree Venkatesh — Interactive Portfolio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root{
+      --bg:#071022;--card:#0b1420;--muted:#9fb0c3;--accent:#6ee7d6;--accent-2:#8b5cf6;--glass:rgba(255,255,255,0.03);--max-width:1100px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:radial-gradient(1000px 600px at 10% 10%, rgba(139,92,246,0.06), transparent), linear-gradient(180deg,#041023 0%, #07122a 60%),var(--bg);color:#e6f0fb}
+    a{color:inherit}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:48px 20px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#052425;box-shadow:0 10px 30px rgba(139,92,246,0.12)}
+    .title small{display:block;color:var(--muted);font-size:13px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:22px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:22px;backdrop-filter:blur(6px)}
+    h1{font-size:clamp(28px,4vw,40px);margin:0}
+    p.lead{color:var(--muted);margin:12px 0 18px;line-height:1.45}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#062426;cursor:pointer;font-weight:700}
+
+    /* sections */
+    section{margin-top:44px}
+    h2{margin:0 0 14px;font-size:20px}
+    .muted{color:var(--muted)}
+
+    /* timeline */
+    .timeline .events{display:flex;flex-direction:column;gap:14px}
+    .event{display:flex;gap:16px;align-items:flex-start;padding:14px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)}
+    .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));flex:0 0 14px;margin-top:6px}
+    .event h3{margin:0}
+    .event time{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* skills */
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .skill{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);transition:transform .25s,box-shadow .25s}
+    .skill:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(2,32,36,0.28)}
+    .skill .bar{height:8px;background:rgba(255,255,255,0.05);border-radius:999px;margin-top:8px;overflow:hidden}
+    .skill .level{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:60%}
+
+    /* projects */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .project{position:relative;overflow:hidden;border-radius:12px;padding:16px;background:linear-gradient(180deg,#061429, #07122a);transition:transform .28s}
+    .project:hover{transform:translateY(-8px)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* contact */
+    footer{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+    .contact-card{min-width:320px}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr}footer{flex-direction:column}header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">MV</div>
+      <div class="title">
+        <div style="font-weight:700">Meghashree Venkatesh</div>
+        <small class="muted">Senior QA Automation Engineer — Berlin, Germany</small>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="card" id="intro">
+        <h1>Hi — I'm Meghashree.</h1>
+        <p class="lead">I translate complex platforms into reliable, delightful experiences through automation, localization QA and practical mentorship. Below is a short story of my path, tools I trust, projects that taught me, and how to get in touch.</p>
+        <div class="cta">
+          <a class="btn" href="/mnt/data/Meghashree_QA_Resume (1).pdf" download>Download Resume (PDF)</a>
+          <button class="btn" id="scrollContact">Contact</button>
+        </div>
+        <p class="muted small" style="margin-top:12px">Phone: +49 176 34661187 · Email: <a href="mailto:megha.uk04@gmail.com">megha.uk04@gmail.com</a></p>
+      </div>
+
+      <aside class="card contact-card">
+        <h3 style="margin-top:0">Snapshot</h3>
+        <div class="muted small">Areas of focus</div>
+        <ul>
+          <li>QA Automation (Selenium, Pytest, Python)</li>
+          <li>Localization QA & Cross-platform testing (iOS, Android, Windows, PlayStation)</li>
+          <li>Test frameworks, CI/CD & Mentorship</li>
+        </ul>
+        <div style="margin-top:12px">
+          <div class="muted small">Availability</div>
+          <div>Freelance / Contract</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Narrative timeline -->
+    <section class="timeline card" id="timeline">
+      <h2>The path so far</h2>
+      <p class="muted">A compact timeline of roles, learning, and the career break that reshaped my focus.</p>
+      <div class="events" style="margin-top:14px">
+        <article class="event">
+          <div class="dot"></div>
+          <div>
+            <h3>Career Break — Personal & Professional Development</h3>
+            <time>May 2023 — June 2025</time>
+            <p class="muted small">Took time for family obligations while staying engaged through part-time training and running QA workshops for aspiring engineers.</p>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="dot"></div>
+          <div>
+            <h3>Senior QA Automation Engineer — Sony India Software</h3>
+            <time>June 2022 — April 2023</time>
+            <p class="muted small">Led automation efforts, maintained frameworks, aligned QA with cross-regional teams in Korea, and mentored juniors in Python, Selenium and Pytest.</p>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="dot"></div>
+          <div>
+            <h3>QA Automation Engineer — Sony India Software</h3>
+            <time>Aug 2018 — May 2022</time>
+            <p class="muted small">Managed functional & localization testing across iOS, Android and Windows; tracked defects in JIRA and worked in agile teams.</p>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="dot"></div>
+          <div>
+            <h3>Associate Software Engineer — Test Yantra</h3>
+            <time>June 2018 — July 2018</time>
+            <p class="muted small">Contributed to QA design architecture and improved Selenium test capabilities.</p>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="dot"></div>
+          <div>
+            <h3>Education</h3>
+            <time>01/2020 — 07/2022 — M.Tech, Data Science — Nitte Meenakshi Institute</time>
+            <time>08/2013 — 07/2017 — B.E., Computer Science — Don Bosco Institute</time>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="card" id="skills">
+      <h2>Skills & Toolbelt</h2>
+      <div class="muted small">A pragmatic mix of languages, platforms and testing paradigms.</div>
+      <div class="skills" style="margin-top:12px">
+        <div class="skill">
+          <strong>Python</strong>
+          <div class="bar"><div class="level" style="width:85%"></div></div>
+        </div>
+        <div class="skill">
+          <strong>Selenium & PyTest</strong>
+          <div class="bar"><div class="level" style="width:82%"></div></div>
+        </div>
+        <div class="skill">
+          <strong>CI / Jenkins</strong>
+          <div class="bar"><div class="level" style="width:76%"></div></div>
+        </div>
+        <div class="skill">
+          <strong>Localization QA</strong>
+          <div class="bar"><div class="level" style="width:80%"></div></div>
+        </div>
+        <div class="skill">
+          <strong>JIRA / TestRail / qTest</strong>
+          <div class="bar"><div class="level" style="width:78%"></div></div>
+        </div>
+        <div class="skill">
+          <strong>Databases / ADB</strong>
+          <div class="bar"><div class="level" style="width:65%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (narrative snippets based on roles) -->
+    <section class="card" id="projects">
+      <h2>Project highlights</h2>
+      <p class="muted small">Short narratives — what I built, why it mattered, and what I learned.</p>
+      <div class="projects" style="margin-top:14px">
+        <article class="project">
+          <div class="meta">
+            <strong>Cross-Platform Localization Testing</strong>
+            <div class="muted small">Sony — 2020–2022</div>
+          </div>
+          <p class="muted small">Led localization QA for multi-platform builds (iOS, Android, Windows, PlayStation). I designed test cases, automated repetitive flows and coordinated with localization teams to ensure cultural correctness across markets.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">Localization</span><span class="tag">Automation</span><span class="tag">PlayStation</span></div>
+        </article>
+
+        <article class="project">
+          <div class="meta">
+            <strong>Automation Framework Evolution</strong>
+            <div class="muted small">Internal — 2019–2023</div>
+          </div>
+          <p class="muted small">Maintained and improved test frameworks for Selenium + PyTest, introduced reporting hooks and CI integration that reduced flaky runs and improved visibility across regions.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">PyTest</span><span class="tag">Jenkins</span><span class="tag">Reporting</span></div>
+        </article>
+
+        <article class="project">
+          <div class="meta">
+            <strong>QA Training Workshops</strong>
+            <div class="muted small">2023–2025</div>
+          </div>
+          <p class="muted small">Ran hands-on workshops covering testing methodologies and automated tools for aspiring QA engineers — a rewarding way to share practical skills and mentor the next generation.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">Mentorship</span><span class="tag">Workshops</span><span class="tag">Python</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <footer class="card" id="contact">
+      <div style="flex:1">
+        <h2>Let's connect</h2>
+        <p class="muted small">If you'd like to collaborate, hire, or chat about QA tooling — drop a message.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <a class="btn" href="mailto:megha.uk04@gmail.com">Email Meghashree</a>
+          <a class="btn" href="tel:+4917634661187">Call</a>
+        </div>
+      </div>
+
+      <div style="width:420px">
+        <div class="muted small">Send a quick note</div>
+        <form style="margin-top:12px">
+          <div class="field"><input placeholder="Your name" /></div>
+          <div class="field"><input placeholder="Email" /></div>
+          <div class="field"><textarea rows="4" placeholder="Message"></textarea></div>
+          <button class="btn" type="button">Send</button>
+        </form>
+        <p class="muted small" style="margin-top:12px">Phone: +49 176 34661187 · Email: <a href="mailto:megha.uk04@gmail.com">megha.uk04@gmail.com</a></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // GSAP narrative scroll animations
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.card, .event, .project, .skill').forEach((el, i) => {
+      gsap.from(el, {
+        y: 30, opacity: 0, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' }
+      });
+    });
+
+    // subtle name reveal
+    gsap.from('#intro h1', { y: -10, opacity: 0, duration: 0.9, delay: 0.2 });
+
+    // floating dots on projects
+    gsap.to('.dot', { y: -6, repeat: -1, yoyo: true, ease: 'sine.inOut', duration: 1.6, stagger: 0.12 });
+
+    // navigation shortcuts
+    document.getElementById('scrollContact').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+
+    // small hover tilt effect for projects
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        gsap.to(card, { rotationY: x * 6, rotationX: -y * 6, transformPerspective:600, transformOrigin:'center', ease:'power3.out', duration:0.4 });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { rotationY:0, rotationX:0, duration:0.6, ease:'power3.out' });
+      });
+    });
+  </script>
+</body>
+</html>
